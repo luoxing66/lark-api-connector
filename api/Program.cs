@@ -19,7 +19,7 @@ app.MapPost("/api/table_meta", async (JsonObject request, HttpClient httpClient)
 	}
 	catch (Exception e)
 	{
-		return Results.Json(new { code = 1254400, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }) });
+		return Results.Json(new { code = 1254400, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }), data = new { } });
 	}
 
 	try
@@ -31,7 +31,7 @@ app.MapPost("/api/table_meta", async (JsonObject request, HttpClient httpClient)
 	}
 	catch (Exception e)
 	{
-		return Results.Json(new { code = 1254500, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }) });
+		return Results.Json(new { code = 1254500, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }), data = new { } });
 	}
 });
 
@@ -47,7 +47,7 @@ app.MapPost("/api/records", async (JsonObject request, HttpClient httpClient) =>
 	}
 	catch (Exception e)
 	{
-		return Results.Json(new { code = 1254400, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }) });
+		return Results.Json(new { code = 1254400, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }), data = new { } });
 	}
 
 	try
@@ -59,7 +59,7 @@ app.MapPost("/api/records", async (JsonObject request, HttpClient httpClient) =>
 	}
 	catch (Exception e)
 	{
-		return Results.Json(new { code = 1254500, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }) });
+		return Results.Json(new { code = 1254500, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }), data = new { } });
 	}
 });
 
