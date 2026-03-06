@@ -1,0 +1,15 @@
+.vs
+.idea
+.DS_Store
+bin
+obj
+logs
+PublishProfiles
+*.user
+storage
+wwwroot
+publish
+
+dist
+node_modules
+package-lock.json
