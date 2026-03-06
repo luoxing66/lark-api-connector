@@ -5,7 +5,7 @@ var builder = WebApplication.CreateSlimBuilder(args);
 builder.Services.AddHttpClient();
 var app = builder.Build();
 
-app.UseFileServer();
+app.UseStaticFiles();
 
 app.MapPost("/api/table_meta", async (LarkRequest req, HttpClient httpClient) =>
 {

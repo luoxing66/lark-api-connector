@@ -4,7 +4,7 @@
   "type": "data_connector",
   "extraData": {
     "disabledPeriodicSync": false,
-    "dataSourceConfigUiUri": "https://lark.tuojiecloud.cn",
+    "dataSourceConfigUiUri": "https://lark-data_connector.tuojiecloud.cn/index.html",
     "initHeight": 300,
     "initWidth": 520
   },
