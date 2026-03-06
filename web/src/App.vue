@@ -41,11 +41,11 @@
       />
     </AFormItem>
 
-    <AFormItem style="text-align: right">
+    <div style="text-align: right">
       <AButton @click="handleReset">重置</AButton>
       &nbsp;
       <AButton type="primary" :loading="loading" @click="handleSubmit">下一步</AButton>
-    </AFormItem>
+    </div>
   </AForm>
 </template>
 
