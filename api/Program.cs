@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Text.Json.Nodes;
 
 var builder = WebApplication.CreateSlimBuilder(args);
@@ -7,12 +6,13 @@ var app = builder.Build();
 
 app.UseStaticFiles();
 
-app.MapPost("/api/table_meta", async (LarkRequest req, HttpClient httpClient) =>
+app.MapPost("/api/table_meta", async (JsonObject request, HttpClient httpClient) =>
 {
 	var url = string.Empty;
 	try
 	{
-		var configJson = JsonNode.Parse(req.Params)!["datasourceConfig"]!.ToString();
+		var paramsJson = request["params"]!.ToString();
+		var configJson = JsonNode.Parse(paramsJson)!["datasourceConfig"]!.ToString();
 		var config = JsonNode.Parse(configJson);
 		url = config!["table_meta"]!.ToString();
 	}
@@ -23,7 +23,7 @@ app.MapPost("/api/table_meta", async (LarkRequest req, HttpClient httpClient) =>
 
 	try
 	{
-		var response = await httpClient.PostAsJsonAsync(url, req, options: JsonSerializerOptions.Web);
+		var response = await httpClient.PostAsJsonAsync(url, request);
 		response.EnsureSuccessStatusCode();
 		var result = await response.Content.ReadAsStringAsync();
 		return Results.Json(result);
@@ -34,12 +34,13 @@ app.MapPost("/api/table_meta", async (LarkRequest req, HttpClient httpClient) =>
 	}
 });
 
-app.MapPost("/api/records", async (LarkRequest req, HttpClient httpClient) =>
+app.MapPost("/api/records", async (JsonObject request, HttpClient httpClient) =>
 {
 	var url = string.Empty;
 	try
 	{
-		var configJson = JsonNode.Parse(req.Params)!["datasourceConfig"]!.ToString();
+		var paramsJson = request["params"]!.ToString();
+		var configJson = JsonNode.Parse(paramsJson)!["datasourceConfig"]!.ToString();
 		var config = JsonNode.Parse(configJson);
 		url = config!["table_record"]!.ToString();
 	}
@@ -50,7 +51,7 @@ app.MapPost("/api/records", async (LarkRequest req, HttpClient httpClient) =>
 
 	try
 	{
-		var response = await httpClient.PostAsJsonAsync(url, req, options: JsonSerializerOptions.Web);
+		var response = await httpClient.PostAsJsonAsync(url, request);
 		response.EnsureSuccessStatusCode();
 		var result = await response.Content.ReadAsStringAsync();
 		return Results.Json(result);
