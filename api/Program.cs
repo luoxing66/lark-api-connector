@@ -26,7 +26,7 @@ app.MapPost("/api/table_meta", async (JsonObject request, HttpClient httpClient)
 	{
 		var response = await httpClient.PostAsJsonAsync(url, request);
 		response.EnsureSuccessStatusCode();
-		return TypedResults.Stream(response.Content.CopyToAsync, "application/json; charset=utf-8");
+		return Results.Stream(response.Content.CopyToAsync, "application/json; charset=utf-8");
 	}
 	catch (Exception e)
 	{
@@ -53,7 +53,7 @@ app.MapPost("/api/records", async (JsonObject request, HttpClient httpClient) =>
 	{
 		var response = await httpClient.PostAsJsonAsync(url, request);
 		response.EnsureSuccessStatusCode();
-		return TypedResults.Stream(response.Content.CopyToAsync, "application/json; charset=utf-8");
+		return Results.Stream(response.Content.CopyToAsync, "application/json; charset=utf-8");
 	}
 	catch (Exception e)
 	{
