@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 
 var builder = WebApplication.CreateSlimBuilder(args);
-builder.Services.AddHttpClient();
+builder.Services.AddHttpClient<Program>();
 var app = builder.Build();
 
 app.UseStaticFiles();
@@ -19,19 +19,18 @@ app.MapPost("/api/table_meta", async (JsonObject request, HttpClient httpClient)
 	}
 	catch (Exception e)
 	{
-		return Results.Json(new { code = 1254400, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }), data = new { } });
+		return Results.Json(new { code = 1254400, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }) });
 	}
 
 	try
 	{
 		var response = await httpClient.PostAsJsonAsync(url, request);
 		response.EnsureSuccessStatusCode();
-		var result = await response.Content.ReadAsStringAsync();
-		return Results.Content(result, "application/json; charset=utf-8");
+		return TypedResults.Stream(response.Content.CopyToAsync, "application/json; charset=utf-8");
 	}
 	catch (Exception e)
 	{
-		return Results.Json(new { code = 1254500, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }), data = new { } });
+		return Results.Json(new { code = 1254500, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }) });
 	}
 });
 
@@ -47,19 +46,18 @@ app.MapPost("/api/records", async (JsonObject request, HttpClient httpClient) =>
 	}
 	catch (Exception e)
 	{
-		return Results.Json(new { code = 1254400, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }), data = new { } });
+		return Results.Json(new { code = 1254400, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }) });
 	}
 
 	try
 	{
 		var response = await httpClient.PostAsJsonAsync(url, request);
 		response.EnsureSuccessStatusCode();
-		var result = await response.Content.ReadAsStringAsync();
-		return Results.Content(result, "application/json; charset=utf-8");
+		return TypedResults.Stream(response.Content.CopyToAsync, "application/json; charset=utf-8");
 	}
 	catch (Exception e)
 	{
-		return Results.Json(new { code = 1254500, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }), data = new { } });
+		return Results.Json(new { code = 1254500, msg = JsonSerializer.Serialize(new { zh = e.Message, en = e.Message }) });
 	}
 });
 
