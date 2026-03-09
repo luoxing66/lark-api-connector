@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 
 var builder = WebApplication.CreateSlimBuilder(args);
-builder.Services.AddHttpClient<Program>();
+builder.Services.AddHttpClient<Program>(client => client.Timeout = TimeSpan.FromSeconds(20));
 var app = builder.Build();
 
 app.UseStaticFiles();
@@ -62,5 +62,3 @@ app.MapPost("/api/records", async (JsonObject request, HttpClient httpClient) =>
 });
 
 app.Run();
-
-internal record LarkRequest(string Params, string Context);
