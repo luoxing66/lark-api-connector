@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 
 var builder = WebApplication.CreateSlimBuilder(args);
-builder.Services.AddHttpClient<Program>(client => client.Timeout = TimeSpan.FromSeconds(20));
+builder.Services.AddHttpClient<Program>();
 var app = builder.Build();
 
 app.UseStaticFiles();
@@ -24,6 +24,7 @@ app.MapPost("/api/table_meta", async (JsonObject request, HttpClient httpClient)
 
 	try
 	{
+		httpClient.Timeout = TimeSpan.FromSeconds(10);
 		var response = await httpClient.PostAsJsonAsync(url, request);
 		response.EnsureSuccessStatusCode();
 		return Results.Stream(response.Content.CopyToAsync, "application/json; charset=utf-8");
@@ -51,6 +52,7 @@ app.MapPost("/api/records", async (JsonObject request, HttpClient httpClient) =>
 
 	try
 	{
+		httpClient.Timeout = TimeSpan.FromSeconds(20);
 		var response = await httpClient.PostAsJsonAsync(url, request);
 		response.EnsureSuccessStatusCode();
 		return Results.Stream(response.Content.CopyToAsync, "application/json; charset=utf-8");
